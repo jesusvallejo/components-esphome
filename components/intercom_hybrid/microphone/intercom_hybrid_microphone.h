@@ -8,6 +8,8 @@
 
 #include "esphome/core/component.h"
 
+#include "voice_filter.h"
+
 #include <atomic>
 #include <vector>
 
@@ -30,6 +32,8 @@ class IntercomHybridMicrophone final : public Component, public microphone::Micr
   /// @brief Echo ratio k; safe to change at any time, e.g. from a template number.
   void set_echo_ratio(float echo_ratio) { this->echo_ratio_.store(echo_ratio); }
   float get_echo_ratio() const { return this->echo_ratio_.load(); }
+  void set_voice_filter(bool enabled) { this->voice_filter_enabled_ = enabled; }
+  void set_output_gain(float gain) { this->output_gain_ = gain; }
 
  protected:
   /// @brief Subtracts the reference from the line and passes the result to the data callbacks. Source task only.
@@ -40,6 +44,10 @@ class IntercomHybridMicrophone final : public Component, public microphone::Micr
   std::vector<uint8_t> output_buffer_;
 
   std::atomic<float> echo_ratio_{0.5f};
+
+  VoiceFilter voice_filter_;
+  float output_gain_{1.0f};
+  bool voice_filter_enabled_{false};
 
   uint8_t active_listeners_{0};
   bool format_warned_{false};

@@ -23,6 +23,8 @@ AUTO_LOAD = ["audio"]
 DEPENDENCIES = ["microphone"]
 
 CONF_ECHO_RATIO = "echo_ratio"
+CONF_OUTPUT_GAIN = "output_gain"
+CONF_VOICE_FILTER = "voice_filter"
 
 IntercomHybridMicrophone = intercom_hybrid_ns.class_(
     "IntercomHybridMicrophone", cg.Component, microphone.Microphone
@@ -53,6 +55,9 @@ CONFIG_SCHEMA = cv.All(
             ),
             # k = Z_line / (Z_line + 1 kOhm); 0.5 for the 1 kOhm line the handset is balanced for
             cv.Optional(CONF_ECHO_RATIO, default=0.5): cv.float_range(min=0.0, max=2.0),
+            # Mains hum removal, 250-3800 Hz band, treble lift and limiter
+            cv.Optional(CONF_VOICE_FILTER, default=False): cv.boolean,
+            cv.Optional(CONF_OUTPUT_GAIN, default=1.0): cv.float_range(min=0.1, max=50.0),
         }
     ).extend(cv.COMPONENT_SCHEMA),
     cv.only_on([PLATFORM_ESP32]),
@@ -77,3 +82,5 @@ async def to_code(config: ConfigType) -> None:
     await microphone.register_microphone(var, config)
 
     cg.add(var.set_echo_ratio(config[CONF_ECHO_RATIO]))
+    cg.add(var.set_voice_filter(config[CONF_VOICE_FILTER]))
+    cg.add(var.set_output_gain(config[CONF_OUTPUT_GAIN]))

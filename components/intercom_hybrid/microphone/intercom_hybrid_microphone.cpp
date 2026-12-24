@@ -20,6 +20,8 @@ void IntercomHybridMicrophone::setup() {
   this->audio_stream_info_ = audio::AudioStreamInfo(16, 1, input_stream_info.get_sample_rate());
   this->output_buffer_.reserve(this->audio_stream_info_.ms_to_bytes(BUFFER_DURATION_MS));
 
+  this->voice_filter_.setup(input_stream_info.get_sample_rate(), this->output_gain_);
+
   this->source_->add_data_callback([this](const microphone::AudioCapture &capture) { this->process_audio_(capture); });
 
   this->disable_loop();
@@ -29,8 +31,11 @@ void IntercomHybridMicrophone::dump_config() {
   ESP_LOGCONFIG(TAG,
                 "Intercom Hybrid Microphone:\n"
                 "  Echo ratio (k): %.3f\n"
+                "  Voice filter: %s\n"
+                "  Output gain: %.1f\n"
                 "  Sample rate: %" PRIu32 " Hz",
-                this->get_echo_ratio(), this->audio_stream_info_.get_sample_rate());
+                this->get_echo_ratio(), YESNO(this->voice_filter_enabled_), this->output_gain_,
+                this->audio_stream_info_.get_sample_rate());
 }
 
 void IntercomHybridMicrophone::start() {
@@ -90,6 +95,7 @@ void IntercomHybridMicrophone::process_audio_(const microphone::AudioCapture &ca
   }
   if (input_stream_info.get_sample_rate() != this->audio_stream_info_.get_sample_rate()) {
     this->audio_stream_info_ = audio::AudioStreamInfo(16, 1, input_stream_info.get_sample_rate());
+    this->voice_filter_.setup(input_stream_info.get_sample_rate(), this->output_gain_);
   }
 
   const uint32_t frames = input_stream_info.bytes_to_frames(capture.data.size());
@@ -101,7 +107,9 @@ void IntercomHybridMicrophone::process_audio_(const microphone::AudioCapture &ca
   for (uint32_t i = 0; i < frames; ++i) {
     const float line = input[2 * i];
     const float reference = input[2 * i + 1];
-    output[i] = static_cast<int16_t>(clamp<int32_t>(lroundf(line - k * reference), INT16_MIN, INT16_MAX));
+    const float clean = line - k * reference;
+    const float out = this->voice_filter_enabled_ ? this->voice_filter_.process(clean) : clean * this->output_gain_;
+    output[i] = static_cast<int16_t>(clamp<int32_t>(lroundf(out), INT16_MIN, INT16_MAX));
   }
 
   // Our own buffer, so muting can zero it in place
