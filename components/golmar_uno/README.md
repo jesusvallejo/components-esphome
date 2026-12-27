@@ -422,3 +422,26 @@ This project is licensed under the MIT License - see the [LICENSE](../../LICENSE
 
 - Thanks to the ESPHome community for the excellent framework
 - Golmar for their intercom systems
+
+## Calls
+
+```yaml
+golmar_uno:
+  id: door_phone
+  intercom_id: 0x13
+  talk_pin: GPIO10
+  on_call:
+    - logger.log: "Ringing"
+  on_call_end:
+    - logger.log: "Call ended"
+```
+
+- **talk_pin** (Optional, Pin): connects the audio and its load to the line. It is on during calls and unlocks.
+- **on_call** (Optional, Automation): the panel calls this apartment.
+- **on_call_end** (Optional, Automation): the call ended, for any reason: hang-up, unanswered for 45 s, answered by another handset, or 90 s limit.
+- `golmar_uno.answer` action: answers the incoming call. Does nothing if the panel is not calling.
+- `golmar_uno.hang_up` action: ends the call. While it is still ringing, other handsets keep ringing.
+
+The component never acknowledges the call itself, so it needs a master handset on the same address.
+
+Unlocking during a call keeps the call. Otherwise, or if the panel does not confirm it, the door is unlocked as the concierge, which ends any call.

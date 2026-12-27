@@ -1,6 +1,7 @@
+from esphome import automation, pins
 import esphome.codegen as cg
-import esphome.config_validation as cv
 from esphome.components import uart
+import esphome.config_validation as cv
 from esphome.const import CONF_ID
 
 CODEOWNERS = ["@jesusvallejo"]
@@ -14,6 +15,9 @@ CONF_INTERCOM_ID = "intercom_id"
 CONF_CALL_ALERT_DURATION = "call_alert_duration"
 CONF_UNLOCK_TIMEOUT = "unlock_timeout"
 CONF_COMMAND_DELAY = "command_delay"
+CONF_TALK_PIN = "talk_pin"
+CONF_ON_CALL = "on_call"
+CONF_ON_CALL_END = "on_call_end"
 
 # Minimum delay between commands per protocol specification
 MIN_COMMAND_DELAY_MS = 500
@@ -22,6 +26,8 @@ golmar_uno_ns = cg.esphome_ns.namespace("golmar_uno")
 GolmarUnoComponent = golmar_uno_ns.class_(
     "GolmarUnoComponent", cg.Component, uart.UARTDevice
 )
+AnswerAction = golmar_uno_ns.class_("AnswerAction", automation.Action)
+HangUpAction = golmar_uno_ns.class_("HangUpAction", automation.Action)
 
 
 def validate_command_delay(value):
@@ -43,6 +49,10 @@ CONFIG_SCHEMA = (
             cv.Optional(CONF_CALL_ALERT_DURATION, default="2s"): cv.positive_time_period_milliseconds,
             cv.Optional(CONF_UNLOCK_TIMEOUT, default="1s"): cv.positive_time_period_milliseconds,
             cv.Optional(CONF_COMMAND_DELAY, default="500ms"): validate_command_delay,
+            # Connects our audio (and its load) to the line; on during calls and unlocks
+            cv.Optional(CONF_TALK_PIN): pins.gpio_output_pin_schema,
+            cv.Optional(CONF_ON_CALL): automation.validate_automation(single=True),
+            cv.Optional(CONF_ON_CALL_END): automation.validate_automation(single=True),
         }
     )
     .extend(uart.UART_DEVICE_SCHEMA)
@@ -68,3 +78,26 @@ async def to_code(config):
     cg.add(var.set_call_alert_duration(config[CONF_CALL_ALERT_DURATION]))
     cg.add(var.set_unlock_timeout(config[CONF_UNLOCK_TIMEOUT]))
     cg.add(var.set_command_delay(config[CONF_COMMAND_DELAY]))
+    if CONF_TALK_PIN in config:
+        cg.add(var.set_talk_pin(await cg.gpio_pin_expression(config[CONF_TALK_PIN])))
+    if CONF_ON_CALL in config:
+        await automation.build_automation(var.get_call_trigger(), [], config[CONF_ON_CALL])
+    if CONF_ON_CALL_END in config:
+        await automation.build_automation(var.get_call_end_trigger(), [], config[CONF_ON_CALL_END])
+
+
+GOLMAR_UNO_ACTION_SCHEMA = automation.maybe_simple_id(
+    {cv.GenerateID(): cv.use_id(GolmarUnoComponent)}
+)
+
+
+@automation.register_action(
+    "golmar_uno.answer", AnswerAction, GOLMAR_UNO_ACTION_SCHEMA, synchronous=True
+)
+@automation.register_action(
+    "golmar_uno.hang_up", HangUpAction, GOLMAR_UNO_ACTION_SCHEMA, synchronous=True
+)
+async def golmar_uno_action_to_code(config, action_id, template_arg, args):
+    var = cg.new_Pvariable(action_id, template_arg)
+    await cg.register_parented(var, config[CONF_ID])
+    return var

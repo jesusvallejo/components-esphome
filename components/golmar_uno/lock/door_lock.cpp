@@ -26,6 +26,7 @@ void DoorLock::control(const lock::LockCall &call) {
       break;
 
     case lock::LockState::LOCK_STATE_UNLOCKED:
+    case lock::LockState::LOCK_STATE_NONE:  // the "open" action; the door relocks by itself either way
       ESP_LOGI(TAG, "Unlock requested via lock entity");
       if (this->parent_ != nullptr) {
         this->parent_->unlock();
@@ -35,14 +36,6 @@ void DoorLock::control(const lock::LockCall &call) {
         ESP_LOGD(TAG, "Auto-locking door");
         this->publish_state(lock::LockState::LOCK_STATE_LOCKED);
       });
-      break;
-
-    case lock::LockState::LOCK_STATE_NONE:
-      // "Open" action - unlock without auto-lock (momentary)
-      ESP_LOGI(TAG, "Open action requested via lock entity");
-      if (this->parent_ != nullptr) {
-        this->parent_->unlock();
-      }
       break;
 
     default:

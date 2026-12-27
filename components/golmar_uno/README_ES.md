@@ -422,3 +422,26 @@ Este proyecto está licenciado bajo la Licencia MIT - consulta el archivo [LICEN
 
 - Gracias a la comunidad de ESPHome por el excelente framework
 - A Golmar por sus sistemas de portero automático
+
+## Llamadas
+
+```yaml
+golmar_uno:
+  id: door_phone
+  intercom_id: 0x13
+  talk_pin: GPIO10
+  on_call:
+    - logger.log: "Ringing"
+  on_call_end:
+    - logger.log: "Call ended"
+```
+
+- **talk_pin** (Opcional, Pin): conecta el audio y su carga a la línea. Está activo durante las llamadas y al abrir.
+- **on_call** (Opcional, Automatización): el portal llama a este piso.
+- **on_call_end** (Opcional, Automatización): la llamada ha terminado, por cualquier motivo: colgar, 45 s sin contestar, contestada en otro telefonillo, o límite de 90 s.
+- Acción `golmar_uno.answer`: contesta la llamada entrante. No hace nada si el portal no está llamando.
+- Acción `golmar_uno.hang_up`: termina la llamada. Si aún está sonando, los demás telefonillos siguen sonando.
+
+El componente nunca confirma la llamada al portal, así que necesita un telefonillo maestro en la misma dirección.
+
+Abrir durante una llamada no la corta. Si no hay llamada, o el portal no lo confirma, se abre como conserjería, lo que termina cualquier llamada.

@@ -1,6 +1,6 @@
 import esphome.codegen as cg
-import esphome.config_validation as cv
 from esphome.components import switch
+import esphome.config_validation as cv
 from esphome.const import ENTITY_CATEGORY_NONE
 
 from .. import CONF_GOLMAR_UNO_ID, GolmarUnoComponent, golmar_uno_ns

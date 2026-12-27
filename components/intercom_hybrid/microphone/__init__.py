@@ -8,13 +8,7 @@ door panel's audio without our own voice, which the line also carries while we t
 import esphome.codegen as cg
 from esphome.components import audio, microphone
 import esphome.config_validation as cv
-from esphome.const import (
-    CONF_BITS_PER_SAMPLE,
-    CONF_CHANNELS,
-    CONF_ID,
-    CONF_MICROPHONE,
-    PLATFORM_ESP32,
-)
+from esphome.const import CONF_ID, CONF_MICROPHONE, PLATFORM_ESP32
 from esphome.types import ConfigType
 
 from .. import intercom_hybrid_ns
