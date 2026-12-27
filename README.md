@@ -15,20 +15,15 @@ This repository contains external components for [ESPHome](https://esphome.io/) 
 
 | Component | Description | Documentation |
 |-----------|-------------|---------------|
-| **[golmar_uno](components/golmar_uno/)** | Integration for Golmar UNO intercom systems (T720/T540) - call detection and door unlock | [README](components/golmar_uno/README.md) |
 | **[wmbus](components/wmbus/)** | Wireless M-Bus (wM-Bus) receiver for smart meters using CC1101 radio module | [README](components/wmbus/README.md) |
+
+> **`golmar_uno` has moved** to [jesusvallejo/golmar-uno](https://github.com/jesusvallejo/golmar-uno), together with the board and the docs. Change your source to `github://jesusvallejo/golmar-uno@main`.
 
 ### Installation
 
 Add the external component to your ESPHome configuration:
 
 ```yaml
-# Golmar UNO
-external_components:
-  - source: github://jesusvallejo/components-esphome@main
-    components: [ golmar_uno ]
-    refresh: 0s
-
 # wM-Bus
 external_components:
   - source: github://jesusvallejo/components-esphome@main
@@ -44,15 +39,6 @@ external_components:
 
 ### Component Details
 
-#### Golmar UNO
-
-ESPHome component for Golmar UNO intercom systems. Features include:
-- 📞 Incoming call detection
-- 🔓 Door unlock control (Button, Switch, Lock entities)
-- 🔌 UART communication protocol
-
-**[Full Documentation →](components/golmar_uno/README.md)**
-
 #### wM-Bus (Wireless M-Bus)
 
 ESPHome component for receiving and decoding wM-Bus telegrams from smart meters. Features include:
@@ -65,7 +51,6 @@ ESPHome component for receiving and decoding wM-Bus telegrams from smart meters.
 
 ### Authors & Credits
 
-- **Golmar UNO Component**: [@jesusvallejo](https://github.com/jesusvallejo)
 - **wM-Bus Component**: Fork from [@SzczepanLeon](https://github.com/SzczepanLeon), CC1101 integration by [@jesusvallejo](https://github.com/jesusvallejo)
 
 ### License
@@ -105,20 +90,15 @@ Este repositorio contiene componentes externos para [ESPHome](https://esphome.io
 
 | Componente | Descripción | Documentación |
 |------------|-------------|---------------|
-| **[golmar_uno](components/golmar_uno/)** | Integración para sistemas de portero Golmar UNO (T720/T540) - detección de llamadas y apertura de puerta | [README](components/golmar_uno/README_ES.md) |
 | **[wmbus](components/wmbus/)** | Receptor Wireless M-Bus (wM-Bus) para contadores inteligentes usando módulo de radio CC1101 | [README](components/wmbus/README_ES.md) |
+
+> **`golmar_uno` se ha mudado** a [jesusvallejo/golmar-uno](https://github.com/jesusvallejo/golmar-uno), junto con la placa y la documentación. Cambia el origen a `github://jesusvallejo/golmar-uno@main`.
 
 ### Instalación
 
 Añade el componente externo a tu configuración de ESPHome:
 
 ```yaml
-# Golmar UNO
-external_components:
-  - source: github://jesusvallejo/components-esphome@main
-    components: [ golmar_uno ]
-    refresh: 0s
-
 # wM-Bus
 external_components:
   - source: github://jesusvallejo/components-esphome@main
@@ -134,15 +114,6 @@ external_components:
 
 ### Detalles de los Componentes
 
-#### Golmar UNO
-
-Componente ESPHome para sistemas de portero Golmar UNO. Características:
-- 📞 Detección de llamadas entrantes
-- 🔓 Control de apertura de puerta (entidades Botón, Interruptor, Cerradura)
-- 🔌 Protocolo de comunicación UART
-
-**[Documentación Completa →](components/golmar_uno/README_ES.md)**
-
 #### wM-Bus (Wireless M-Bus)
 
 Componente ESPHome para recibir y decodificar telegramas wM-Bus de contadores inteligentes. Características:
@@ -155,7 +126,6 @@ Componente ESPHome para recibir y decodificar telegramas wM-Bus de contadores in
 
 ### Autores y Créditos
 
-- **Componente Golmar UNO**: [@jesusvallejo](https://github.com/jesusvallejo)
 - **Componente wM-Bus**: Fork de [@SzczepanLeon](https://github.com/SzczepanLeon), integración CC1101 por [@jesusvallejo](https://github.com/jesusvallejo)
 
 ### Licencia
