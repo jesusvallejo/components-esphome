@@ -7,9 +7,7 @@ from .. import CONF_GOLMAR_UNO_ID, GolmarUnoComponent, golmar_uno_ns
 
 DEPENDENCIES = ["golmar_uno"]
 
-UnlockDoorSwitch = golmar_uno_ns.class_(
-    "UnlockDoorSwitch", cg.Component, switch.Switch
-)
+UnlockDoorSwitch = golmar_uno_ns.class_("UnlockDoorSwitch", cg.Component, switch.Switch)
 
 CONFIG_SCHEMA = switch.switch_schema(
     UnlockDoorSwitch,

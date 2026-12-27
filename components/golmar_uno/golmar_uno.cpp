@@ -2,6 +2,7 @@
 #include "esphome/core/log.h"
 
 #include <algorithm>
+#include <cinttypes>
 
 namespace esphome {
 namespace golmar_uno {
@@ -50,9 +51,9 @@ void GolmarUnoComponent::dump_config() {
   ESP_LOGCONFIG(TAG, "Golmar UNO:");
   ESP_LOGCONFIG(TAG, "  Intercom ID: 0x%02X", this->intercom_id_);
   ESP_LOGCONFIG(TAG, "  Concierge ID: 0x%02X", this->concierge_id_);
-  ESP_LOGCONFIG(TAG, "  Call Alert Duration: %ums", this->call_alert_duration_ms_);
-  ESP_LOGCONFIG(TAG, "  Unlock Timeout: %ums", this->unlock_timeout_ms_);
-  ESP_LOGCONFIG(TAG, "  Command Delay: %ums", this->command_delay_ms_);
+  ESP_LOGCONFIG(TAG, "  Call Alert Duration: %" PRIu32 "ms", this->call_alert_duration_ms_);
+  ESP_LOGCONFIG(TAG, "  Unlock Timeout: %" PRIu32 "ms", this->unlock_timeout_ms_);
+  ESP_LOGCONFIG(TAG, "  Command Delay: %" PRIu32 "ms", this->command_delay_ms_);
   LOG_PIN("  Talk Pin: ", this->talk_pin_);
 #ifdef USE_BINARY_SENSOR
   LOG_BINARY_SENSOR("  ", "Incoming Call", this->calling_alert_binary_sensor_);

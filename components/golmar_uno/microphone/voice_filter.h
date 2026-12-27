@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace esphome::intercom_hybrid {
+namespace esphome::golmar_uno {
 
 /// @brief Makes the door panel's voice clearer: removes mains hum, cuts bass, lifts treble, then gain + limiter.
 /// Plain C++ with no ESPHome dependencies, so it can be tested on a PC against a recording.
@@ -75,4 +75,4 @@ class VoiceFilter {
   Biquad high_pass_1_, high_pass_2_, treble_, low_pass_;
 };
 
-}  // namespace esphome::intercom_hybrid
+}  // namespace esphome::golmar_uno

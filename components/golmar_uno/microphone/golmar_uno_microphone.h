@@ -13,14 +13,14 @@
 #include <atomic>
 #include <vector>
 
-namespace esphome::intercom_hybrid {
+namespace esphome::golmar_uno {
 
 /// @brief Microphone that removes our own TX from the audio line: out = line - k * reference.
 /// The source must deliver two 16-bit channels: [line, reference]. The output is mono 16-bit at the source's sample
 /// rate. Processing runs in the source microphone's data callback, so it needs no task or ring buffer of its own.
-class IntercomHybridMicrophone final : public Component, public microphone::Microphone {
+class GolmarUnoMicrophone final : public Component, public microphone::Microphone {
  public:
-  explicit IntercomHybridMicrophone(microphone::MicrophoneSource *source) : source_(source) {}
+  explicit GolmarUnoMicrophone(microphone::MicrophoneSource *source) : source_(source) {}
 
   void setup() override;
   void loop() override;
@@ -53,6 +53,6 @@ class IntercomHybridMicrophone final : public Component, public microphone::Micr
   bool format_warned_{false};
 };
 
-}  // namespace esphome::intercom_hybrid
+}  // namespace esphome::golmar_uno
 
 #endif  // USE_ESP32

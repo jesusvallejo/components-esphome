@@ -445,3 +445,24 @@ golmar_uno:
 The component never acknowledges the call itself, so it needs a master handset on the same address.
 
 Unlocking during a call keeps the call. Otherwise, or if the panel does not confirm it, the door is unlocked as the concierge, which ends any call.
+
+## Microphone
+
+For boards that sample the audio line and a copy of their own output, it removes our own voice from the line.
+
+```yaml
+microphone:
+  - platform: golmar_uno
+    id: line_in
+    microphone:
+      microphone: codec_mic
+      channels: [ 0, 1 ]   # [audio line, copy of our output]
+    echo_ratio: 0.5
+    voice_filter: true
+    output_gain: 12
+```
+
+- **microphone** (**Required**): source microphone, 16 bits, two channels.
+- **echo_ratio** (Optional, float, default 0.5): how much of our own output to subtract.
+- **voice_filter** (Optional, boolean, default false): mains hum removal, voice band and limiter.
+- **output_gain** (Optional, float, default 1.0): gain of the result.

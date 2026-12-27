@@ -445,3 +445,24 @@ golmar_uno:
 El componente nunca confirma la llamada al portal, así que necesita un telefonillo maestro en la misma dirección.
 
 Abrir durante una llamada no la corta. Si no hay llamada, o el portal no lo confirma, se abre como conserjería, lo que termina cualquier llamada.
+
+## Micrófono
+
+Para placas que muestrean la línea de audio y una copia de su propia salida: elimina nuestra voz de la línea.
+
+```yaml
+microphone:
+  - platform: golmar_uno
+    id: line_in
+    microphone:
+      microphone: codec_mic
+      channels: [ 0, 1 ]   # [línea de audio, copia de nuestra salida]
+    echo_ratio: 0.5
+    voice_filter: true
+    output_gain: 12
+```
+
+- **microphone** (**Obligatorio**): micrófono de origen, 16 bits, dos canales.
+- **echo_ratio** (Opcional, decimal, por defecto 0.5): cuánto se resta de nuestra propia salida.
+- **voice_filter** (Opcional, booleano, por defecto false): elimina el zumbido de red, filtra la banda de voz y limita.
+- **output_gain** (Opcional, decimal, por defecto 1.0): ganancia del resultado.

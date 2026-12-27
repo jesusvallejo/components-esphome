@@ -45,9 +45,15 @@ CONFIG_SCHEMA = (
         {
             cv.GenerateID(): cv.declare_id(GolmarUnoComponent),
             cv.Required(CONF_INTERCOM_ID): cv.int_range(min=0x00, max=0xFF),
-            cv.Optional(CONF_CONCIERGE_ID, default=0x00): cv.int_range(min=0x00, max=0xFF),
-            cv.Optional(CONF_CALL_ALERT_DURATION, default="2s"): cv.positive_time_period_milliseconds,
-            cv.Optional(CONF_UNLOCK_TIMEOUT, default="1s"): cv.positive_time_period_milliseconds,
+            cv.Optional(CONF_CONCIERGE_ID, default=0x00): cv.int_range(
+                min=0x00, max=0xFF
+            ),
+            cv.Optional(
+                CONF_CALL_ALERT_DURATION, default="2s"
+            ): cv.positive_time_period_milliseconds,
+            cv.Optional(
+                CONF_UNLOCK_TIMEOUT, default="1s"
+            ): cv.positive_time_period_milliseconds,
             cv.Optional(CONF_COMMAND_DELAY, default="500ms"): validate_command_delay,
             # Connects our audio (and its load) to the line; on during calls and unlocks
             cv.Optional(CONF_TALK_PIN): pins.gpio_output_pin_schema,
@@ -81,9 +87,13 @@ async def to_code(config):
     if CONF_TALK_PIN in config:
         cg.add(var.set_talk_pin(await cg.gpio_pin_expression(config[CONF_TALK_PIN])))
     if CONF_ON_CALL in config:
-        await automation.build_automation(var.get_call_trigger(), [], config[CONF_ON_CALL])
+        await automation.build_automation(
+            var.get_call_trigger(), [], config[CONF_ON_CALL]
+        )
     if CONF_ON_CALL_END in config:
-        await automation.build_automation(var.get_call_end_trigger(), [], config[CONF_ON_CALL_END])
+        await automation.build_automation(
+            var.get_call_end_trigger(), [], config[CONF_ON_CALL_END]
+        )
 
 
 GOLMAR_UNO_ACTION_SCHEMA = automation.maybe_simple_id(
